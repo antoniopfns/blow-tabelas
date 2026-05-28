@@ -1,0 +1,26 @@
+[
+  {
+    "descricao": "0208",
+    "bloco": 1,
+    "status": "Disponível",
+    "valor": 681565
+  },
+  {
+    "descricao": "0304",
+    "bloco": 1,
+    "status": "Disponível",
+    "valor": 709550
+  },
+  {
+    "descricao": "1204",
+    "bloco": 1,
+    "status": "Disponível",
+    "valor": 735550
+  },
+  {
+    "descricao": "1401",
+    "bloco": 1,
+    "status": "Disponível",
+    "valor": 731065
+  }
+]

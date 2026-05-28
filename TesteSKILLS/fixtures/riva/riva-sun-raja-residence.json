@@ -1,0 +1,134 @@
+[
+  {
+    "descricao": "0502",
+    "bloco": 1,
+    "status": "Disponível",
+    "valor": 932323.23
+  },
+  {
+    "descricao": "0602",
+    "bloco": 1,
+    "status": "Disponível",
+    "valor": 934644.44
+  },
+  {
+    "descricao": "0604",
+    "bloco": 1,
+    "status": "Disponível",
+    "valor": 905031.31
+  },
+  {
+    "descricao": "0702",
+    "bloco": 1,
+    "status": "Disponível",
+    "valor": 937169.7
+  },
+  {
+    "descricao": "0704",
+    "bloco": 1,
+    "status": "Disponível",
+    "valor": 907556.57
+  },
+  {
+    "descricao": "0705",
+    "bloco": 1,
+    "status": "Disponível",
+    "valor": 896628.28
+  },
+  {
+    "descricao": "0803",
+    "bloco": 1,
+    "status": "Disponível",
+    "valor": 903157.58
+  },
+  {
+    "descricao": "0804",
+    "bloco": 1,
+    "status": "Disponível",
+    "valor": 910081.82
+  },
+  {
+    "descricao": "0902",
+    "bloco": 1,
+    "status": "Disponível",
+    "valor": 942220.2
+  },
+  {
+    "descricao": "1103",
+    "bloco": 1,
+    "status": "Disponível",
+    "valor": 910733.33
+  },
+  {
+    "descricao": "1104",
+    "bloco": 1,
+    "status": "Disponível",
+    "valor": 947960.61
+  },
+  {
+    "descricao": "1105",
+    "bloco": 1,
+    "status": "Disponível",
+    "valor": 906729.29
+  },
+  {
+    "descricao": "1202",
+    "bloco": 1,
+    "status": "Disponível",
+    "valor": 949795.96
+  },
+  {
+    "descricao": "1204",
+    "bloco": 1,
+    "status": "Disponível",
+    "valor": 950485.86
+  },
+  {
+    "descricao": "1301",
+    "bloco": 1,
+    "status": "Disponível",
+    "valor": 912744.44
+  },
+  {
+    "descricao": "1401",
+    "bloco": 1,
+    "status": "Disponível",
+    "valor": 915269.7
+  },
+  {
+    "descricao": "1402",
+    "bloco": 1,
+    "status": "Disponível",
+    "valor": 954846.46
+  },
+  {
+    "descricao": "1701",
+    "bloco": 1,
+    "status": "Disponível",
+    "valor": 922845.45
+  },
+  {
+    "descricao": "1702",
+    "bloco": 1,
+    "status": "Disponível",
+    "valor": 962422.22
+  },
+  {
+    "descricao": "1801",
+    "bloco": 1,
+    "status": "Disponível",
+    "valor": 925370.71
+  },
+  {
+    "descricao": "1802",
+    "bloco": 1,
+    "status": "Disponível",
+    "valor": 964947.47
+  },
+  {
+    "descricao": "1805",
+    "bloco": 1,
+    "status": "Disponível",
+    "valor": 924406.06
+  }
+]

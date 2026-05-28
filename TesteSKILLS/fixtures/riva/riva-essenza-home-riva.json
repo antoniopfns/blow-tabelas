@@ -1,0 +1,428 @@
+[
+  {
+    "descricao": "0702",
+    "bloco": 1,
+    "status": "Disponível",
+    "valor": 867051.9
+  },
+  {
+    "descricao": "0902",
+    "bloco": 1,
+    "status": "Disponível",
+    "valor": 795447.64
+  },
+  {
+    "descricao": "0903",
+    "bloco": 1,
+    "status": "Disponível",
+    "valor": 826600
+  },
+  {
+    "descricao": "0906",
+    "bloco": 1,
+    "status": "Disponível",
+    "valor": 826600
+  },
+  {
+    "descricao": "1207",
+    "bloco": 1,
+    "status": "Disponível",
+    "valor": 872328.64
+  },
+  {
+    "descricao": "1303",
+    "bloco": 1,
+    "status": "Disponível",
+    "valor": 872328.64
+  },
+  {
+    "descricao": "1304",
+    "bloco": 1,
+    "status": "Disponível",
+    "valor": 770200
+  },
+  {
+    "descricao": "1305",
+    "bloco": 1,
+    "status": "Disponível",
+    "valor": 770200
+  },
+  {
+    "descricao": "1403",
+    "bloco": 1,
+    "status": "Disponível",
+    "valor": 872328.64
+  },
+  {
+    "descricao": "1404",
+    "bloco": 1,
+    "status": "Disponível",
+    "valor": 773200
+  },
+  {
+    "descricao": "0503",
+    "bloco": 2,
+    "status": "Disponível",
+    "valor": 812600
+  },
+  {
+    "descricao": "0605",
+    "bloco": 2,
+    "status": "Disponível",
+    "valor": 738200
+  },
+  {
+    "descricao": "0706",
+    "bloco": 2,
+    "status": "Disponível",
+    "valor": 809600
+  },
+  {
+    "descricao": "0801",
+    "bloco": 2,
+    "status": "Disponível",
+    "valor": 707552.77
+  },
+  {
+    "descricao": "0806",
+    "bloco": 2,
+    "status": "Disponível",
+    "valor": 815600
+  },
+  {
+    "descricao": "1004",
+    "bloco": 2,
+    "status": "Disponível",
+    "valor": 744200
+  },
+  {
+    "descricao": "1106",
+    "bloco": 2,
+    "status": "Disponível",
+    "valor": 872328.64
+  },
+  {
+    "descricao": "1203",
+    "bloco": 2,
+    "status": "Disponível",
+    "valor": 872328.64
+  },
+  {
+    "descricao": "1305",
+    "bloco": 2,
+    "status": "Disponível",
+    "valor": 765200
+  },
+  {
+    "descricao": "1306",
+    "bloco": 2,
+    "status": "Disponível",
+    "valor": 872328.64
+  },
+  {
+    "descricao": "1406",
+    "bloco": 2,
+    "status": "Disponível",
+    "valor": 872328.64
+  },
+  {
+    "descricao": "1407",
+    "bloco": 2,
+    "status": "Disponível",
+    "valor": 872328.64
+  },
+  {
+    "descricao": "1503",
+    "bloco": 2,
+    "status": "Disponível",
+    "valor": 872328.64
+  },
+  {
+    "descricao": "1504",
+    "bloco": 2,
+    "status": "Disponível",
+    "valor": 771200
+  },
+  {
+    "descricao": "1506",
+    "bloco": 2,
+    "status": "Disponível",
+    "valor": 872328.64
+  },
+  {
+    "descricao": "1604",
+    "bloco": 2,
+    "status": "Disponível",
+    "valor": 774200
+  },
+  {
+    "descricao": "1605",
+    "bloco": 2,
+    "status": "Disponível",
+    "valor": 774200
+  },
+  {
+    "descricao": "1607",
+    "bloco": 2,
+    "status": "Disponível",
+    "valor": 872328.64
+  },
+  {
+    "descricao": "1703",
+    "bloco": 2,
+    "status": "Disponível",
+    "valor": 872328.64
+  },
+  {
+    "descricao": "1704",
+    "bloco": 2,
+    "status": "Disponível",
+    "valor": 777200
+  },
+  {
+    "descricao": "1705",
+    "bloco": 2,
+    "status": "Disponível",
+    "valor": 777200
+  },
+  {
+    "descricao": "1706",
+    "bloco": 2,
+    "status": "Disponível",
+    "valor": 872328.64
+  },
+  {
+    "descricao": "1101",
+    "bloco": 3,
+    "status": "Disponível",
+    "valor": 707552.77
+  },
+  {
+    "descricao": "1407",
+    "bloco": 3,
+    "status": "Disponível",
+    "valor": 872328.64
+  },
+  {
+    "descricao": "1507",
+    "bloco": 3,
+    "status": "Disponível",
+    "valor": 872328.64
+  },
+  {
+    "descricao": "0506",
+    "bloco": 4,
+    "status": "Disponível",
+    "valor": 817600
+  },
+  {
+    "descricao": "0803",
+    "bloco": 4,
+    "status": "Disponível",
+    "valor": 825600
+  },
+  {
+    "descricao": "0903",
+    "bloco": 4,
+    "status": "Disponível",
+    "valor": 831600
+  },
+  {
+    "descricao": "0906",
+    "bloco": 4,
+    "status": "Disponível",
+    "valor": 831600
+  },
+  {
+    "descricao": "1407",
+    "bloco": 4,
+    "status": "Disponível",
+    "valor": 872328.64
+  },
+  {
+    "descricao": "1502",
+    "bloco": 4,
+    "status": "Disponível",
+    "valor": 872328.64
+  },
+  {
+    "descricao": "1602",
+    "bloco": 4,
+    "status": "Disponível",
+    "valor": 872328.64
+  },
+  {
+    "descricao": "1604",
+    "bloco": 4,
+    "status": "Disponível",
+    "valor": 759620
+  },
+  {
+    "descricao": "1606",
+    "bloco": 4,
+    "status": "Disponível",
+    "valor": 872328.64
+  },
+  {
+    "descricao": "1701",
+    "bloco": 4,
+    "status": "Disponível",
+    "valor": 726732.28
+  },
+  {
+    "descricao": "1704",
+    "bloco": 4,
+    "status": "Disponível",
+    "valor": 762620
+  },
+  {
+    "descricao": "1707",
+    "bloco": 4,
+    "status": "Disponível",
+    "valor": 872328.64
+  },
+  {
+    "descricao": "1802",
+    "bloco": 4,
+    "status": "Disponível",
+    "valor": 872328.64
+  },
+  {
+    "descricao": "1804",
+    "bloco": 4,
+    "status": "Disponível",
+    "valor": 765620
+  },
+  {
+    "descricao": "1805",
+    "bloco": 4,
+    "status": "Disponível",
+    "valor": 765620
+  },
+  {
+    "descricao": "1807",
+    "bloco": 4,
+    "status": "Disponível",
+    "valor": 872328.64
+  },
+  {
+    "descricao": "1808",
+    "bloco": 4,
+    "status": "Disponível",
+    "valor": 730620
+  },
+  {
+    "descricao": "1902",
+    "bloco": 4,
+    "status": "Disponível",
+    "valor": 872328.64
+  },
+  {
+    "descricao": "1904",
+    "bloco": 4,
+    "status": "Disponível",
+    "valor": 768620
+  },
+  {
+    "descricao": "1905",
+    "bloco": 4,
+    "status": "Disponível",
+    "valor": 768620
+  },
+  {
+    "descricao": "1907",
+    "bloco": 4,
+    "status": "Disponível",
+    "valor": 872328.64
+  },
+  {
+    "descricao": "2003",
+    "bloco": 4,
+    "status": "Disponível",
+    "valor": 887600
+  },
+  {
+    "descricao": "2004",
+    "bloco": 4,
+    "status": "Disponível",
+    "valor": 771620
+  },
+  {
+    "descricao": "2005",
+    "bloco": 4,
+    "status": "Disponível",
+    "valor": 771620
+  },
+  {
+    "descricao": "2102",
+    "bloco": 4,
+    "status": "Disponível",
+    "valor": 872328.64
+  },
+  {
+    "descricao": "2105",
+    "bloco": 4,
+    "status": "Disponível",
+    "valor": 774620
+  },
+  {
+    "descricao": "2107",
+    "bloco": 4,
+    "status": "Disponível",
+    "valor": 872328.64
+  },
+  {
+    "descricao": "2202",
+    "bloco": 4,
+    "status": "Disponível",
+    "valor": 872328.64
+  },
+  {
+    "descricao": "2207",
+    "bloco": 4,
+    "status": "Disponível",
+    "valor": 872328.64
+  },
+  {
+    "descricao": "2302",
+    "bloco": 4,
+    "status": "Disponível",
+    "valor": 872328.64
+  },
+  {
+    "descricao": "2305",
+    "bloco": 4,
+    "status": "Disponível",
+    "valor": 780620
+  },
+  {
+    "descricao": "2308",
+    "bloco": 4,
+    "status": "Disponível",
+    "valor": 745620
+  },
+  {
+    "descricao": "2401",
+    "bloco": 4,
+    "status": "Disponível",
+    "valor": 748620
+  },
+  {
+    "descricao": "2402",
+    "bloco": 4,
+    "status": "Disponível",
+    "valor": 872328.64
+  },
+  {
+    "descricao": "2405",
+    "bloco": 4,
+    "status": "Disponível",
+    "valor": 783620
+  },
+  {
+    "descricao": "2407",
+    "bloco": 4,
+    "status": "Disponível",
+    "valor": 872328.64
+  }
+]

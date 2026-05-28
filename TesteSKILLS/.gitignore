@@ -1,0 +1,13 @@
+node_modules/
+dist/
+.env
+
+# PDFs/planilhas reais ficam locais (podem conter PII) — nunca versionar
+*.pdf
+*.xlsx
+input/*
+!input/.gitkeep
+
+# Saídas geradas
+outputs/*
+!outputs/.gitkeep

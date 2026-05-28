@@ -1,0 +1,1447 @@
+[
+  {
+    "descricao": "101",
+    "status": "Dispon�vel",
+    "valor": 323811.54
+  },
+  {
+    "descricao": "102",
+    "status": "REVISAR_MANUALMENTE",
+    "valor": 323811.54
+  },
+  {
+    "descricao": "103",
+    "status": "Dispon�vel",
+    "valor": 323811.54
+  },
+  {
+    "descricao": "104",
+    "status": "Vendido",
+    "valor": 323811.54
+  },
+  {
+    "descricao": "105",
+    "status": "Dispon�vel",
+    "valor": 323811.54
+  },
+  {
+    "descricao": "106",
+    "status": "Vendido",
+    "valor": 323811.54
+  },
+  {
+    "descricao": "107",
+    "status": "Vendido",
+    "valor": 323811.54
+  },
+  {
+    "descricao": "108",
+    "status": "Vendido",
+    "valor": 323811.54
+  },
+  {
+    "descricao": "109",
+    "status": "Vendido",
+    "valor": 423874.99
+  },
+  {
+    "descricao": "110",
+    "status": "Dispon�vel",
+    "valor": 520801.33
+  },
+  {
+    "descricao": "111",
+    "status": "Vendido",
+    "valor": 548494.59
+  },
+  {
+    "descricao": "112",
+    "status": "REVISAR_MANUALMENTE",
+    "valor": 373031.95
+  },
+  {
+    "descricao": "113",
+    "status": "Dispon�vel",
+    "valor": 323811.54
+  },
+  {
+    "descricao": "114",
+    "status": "Dispon�vel",
+    "valor": 323811.54
+  },
+  {
+    "descricao": "115",
+    "status": "Dispon�vel",
+    "valor": 323811.54
+  },
+  {
+    "descricao": "116",
+    "status": "Vendido",
+    "valor": 323811.54
+  },
+  {
+    "descricao": "117",
+    "status": "Dispon�vel",
+    "valor": 352694.72
+  },
+  {
+    "descricao": "118",
+    "status": "Dispon�vel",
+    "valor": 352694.72
+  },
+  {
+    "descricao": "201",
+    "status": "Vendido",
+    "valor": 325547.62
+  },
+  {
+    "descricao": "202",
+    "status": "Dispon�vel",
+    "valor": 325547.62
+  },
+  {
+    "descricao": "203",
+    "status": "Vendido",
+    "valor": 325547.62
+  },
+  {
+    "descricao": "204",
+    "status": "Vendido",
+    "valor": 325547.62
+  },
+  {
+    "descricao": "205",
+    "status": "Dispon�vel",
+    "valor": 325547.62
+  },
+  {
+    "descricao": "206",
+    "status": "Vendido",
+    "valor": 325547.62
+  },
+  {
+    "descricao": "207",
+    "status": "Vendido",
+    "valor": 325547.62
+  },
+  {
+    "descricao": "208",
+    "status": "Dispon�vel",
+    "valor": 325547.62
+  },
+  {
+    "descricao": "209",
+    "status": "Vendido",
+    "valor": 426193.97
+  },
+  {
+    "descricao": "210",
+    "status": "Dispon�vel",
+    "valor": 523684.93
+  },
+  {
+    "descricao": "211",
+    "status": "Vendido",
+    "valor": 551539.49
+  },
+  {
+    "descricao": "212",
+    "status": "Dispon�vel",
+    "valor": 375054.76
+  },
+  {
+    "descricao": "213",
+    "status": "Dispon�vel",
+    "valor": 325547.62
+  },
+  {
+    "descricao": "214",
+    "status": "Dispon�vel",
+    "valor": 325547.62
+  },
+  {
+    "descricao": "215",
+    "status": "Dispon�vel",
+    "valor": 325547.62
+  },
+  {
+    "descricao": "216",
+    "status": "Dispon�vel",
+    "valor": 325547.62
+  },
+  {
+    "descricao": "217",
+    "status": "Dispon�vel",
+    "valor": 354599.05
+  },
+  {
+    "descricao": "218",
+    "status": "Dispon�vel",
+    "valor": 354599.05
+  },
+  {
+    "descricao": "301",
+    "status": "Vendido",
+    "valor": 326705
+  },
+  {
+    "descricao": "302",
+    "status": "Vendido",
+    "valor": 326705
+  },
+  {
+    "descricao": "303",
+    "status": "Dispon�vel",
+    "valor": 326705
+  },
+  {
+    "descricao": "304",
+    "status": "Vendido",
+    "valor": 326705
+  },
+  {
+    "descricao": "305",
+    "status": "Vendido",
+    "valor": 326705
+  },
+  {
+    "descricao": "306",
+    "status": "Vendido",
+    "valor": 326705
+  },
+  {
+    "descricao": "307",
+    "status": "Dispon�vel",
+    "valor": 326705
+  },
+  {
+    "descricao": "308",
+    "status": "Dispon�vel",
+    "valor": 326705
+  },
+  {
+    "descricao": "309",
+    "status": "Vendido",
+    "valor": 429322.59
+  },
+  {
+    "descricao": "310",
+    "status": "Dispon�vel",
+    "valor": 527552.07
+  },
+  {
+    "descricao": "311",
+    "status": "Vendido",
+    "valor": 555617.64
+  },
+  {
+    "descricao": "312",
+    "status": "Dispon�vel",
+    "valor": 376403.28
+  },
+  {
+    "descricao": "313",
+    "status": "Dispon�vel",
+    "valor": 326705
+  },
+  {
+    "descricao": "314",
+    "status": "Vendido",
+    "valor": 326705
+  },
+  {
+    "descricao": "315",
+    "status": "Dispon�vel",
+    "valor": 326705
+  },
+  {
+    "descricao": "316",
+    "status": "Vendido",
+    "valor": 326705
+  },
+  {
+    "descricao": "317",
+    "status": "Vendido",
+    "valor": 355868.6
+  },
+  {
+    "descricao": "318",
+    "status": "Dispon�vel",
+    "valor": 355868.6
+  },
+  {
+    "descricao": "401",
+    "status": "Dispon�vel",
+    "valor": 329075.49
+  },
+  {
+    "descricao": "402",
+    "status": "Vendido",
+    "valor": 329075.49
+  },
+  {
+    "descricao": "403",
+    "status": "Vendido",
+    "valor": 329075.49
+  },
+  {
+    "descricao": "404",
+    "status": "Vendido",
+    "valor": 329075.49
+  },
+  {
+    "descricao": "405",
+    "status": "Vendido",
+    "valor": 329075.49
+  },
+  {
+    "descricao": "406",
+    "status": "Vendido",
+    "valor": 329075.49
+  },
+  {
+    "descricao": "407",
+    "status": "Vendido",
+    "valor": 329075.49
+  },
+  {
+    "descricao": "408",
+    "status": "Vendido",
+    "valor": 329075.49
+  },
+  {
+    "descricao": "409",
+    "status": "Dispon�vel",
+    "valor": 430874.3
+  },
+  {
+    "descricao": "410",
+    "status": "Dispon�vel",
+    "valor": 529481.57
+  },
+  {
+    "descricao": "411",
+    "status": "Vendido",
+    "valor": 557655.08
+  },
+  {
+    "descricao": "412",
+    "status": "Dispon�vel",
+    "valor": 379149.5
+  },
+  {
+    "descricao": "413",
+    "status": "Dispon�vel",
+    "valor": 329075.49
+  },
+  {
+    "descricao": "414",
+    "status": "Vendido",
+    "valor": 329075.49
+  },
+  {
+    "descricao": "415",
+    "status": "Vendido",
+    "valor": 329075.49
+  },
+  {
+    "descricao": "416",
+    "status": "Vendido",
+    "valor": 329075.49
+  },
+  {
+    "descricao": "417",
+    "status": "Dispon�vel",
+    "valor": 358459.56
+  },
+  {
+    "descricao": "418",
+    "status": "Dispon�vel",
+    "valor": 358459.56
+  },
+  {
+    "descricao": "501",
+    "status": "Vendido",
+    "valor": 330237.14
+  },
+  {
+    "descricao": "502",
+    "status": "Vendido",
+    "valor": 330237.14
+  },
+  {
+    "descricao": "503",
+    "status": "Vendido",
+    "valor": 330237.14
+  },
+  {
+    "descricao": "504",
+    "status": "Dispon�vel",
+    "valor": 330237.14
+  },
+  {
+    "descricao": "505",
+    "status": "Vendido",
+    "valor": 330237.14
+  },
+  {
+    "descricao": "506",
+    "status": "Vendido",
+    "valor": 330237.14
+  },
+  {
+    "descricao": "507",
+    "status": "Vendido",
+    "valor": 330237.14
+  },
+  {
+    "descricao": "508",
+    "status": "Vendido",
+    "valor": 330237.14
+  },
+  {
+    "descricao": "509",
+    "status": "Dispon�vel",
+    "valor": 432425.99
+  },
+  {
+    "descricao": "510",
+    "status": "Dispon�vel",
+    "valor": 531411.08
+  },
+  {
+    "descricao": "511",
+    "status": "Vendido",
+    "valor": 559692.53
+  },
+  {
+    "descricao": "512",
+    "status": "Dispon�vel",
+    "valor": 380503.02
+  },
+  {
+    "descricao": "513",
+    "status": "Dispon�vel",
+    "valor": 330237.14
+  },
+  {
+    "descricao": "514",
+    "status": "Vendido",
+    "valor": 330237.14
+  },
+  {
+    "descricao": "515",
+    "status": "Dispon�vel",
+    "valor": 330237.14
+  },
+  {
+    "descricao": "516",
+    "status": "Vendido",
+    "valor": 330237.14
+  },
+  {
+    "descricao": "517",
+    "status": "Vendido",
+    "valor": 359733.81
+  },
+  {
+    "descricao": "518",
+    "status": "Dispon�vel",
+    "valor": 359733.81
+  },
+  {
+    "descricao": "601",
+    "status": "Vendido",
+    "valor": 331398.81
+  },
+  {
+    "descricao": "602",
+    "status": "Vendido",
+    "valor": 331398.81
+  },
+  {
+    "descricao": "603",
+    "status": "Dispon�vel",
+    "valor": 331398.81
+  },
+  {
+    "descricao": "604",
+    "status": "Vendido",
+    "valor": 331398.81
+  },
+  {
+    "descricao": "605",
+    "status": "Vendido",
+    "valor": 331398.81
+  },
+  {
+    "descricao": "606",
+    "status": "Vendido",
+    "valor": 331398.81
+  },
+  {
+    "descricao": "607",
+    "status": "Vendido",
+    "valor": 331398.81
+  },
+  {
+    "descricao": "608",
+    "status": "Vendido",
+    "valor": 331398.81
+  },
+  {
+    "descricao": "609",
+    "status": "Dispon�vel",
+    "valor": 433977.7
+  },
+  {
+    "descricao": "610",
+    "status": "Dispon�vel",
+    "valor": 533340.6
+  },
+  {
+    "descricao": "611",
+    "status": "Vendido",
+    "valor": 561730
+  },
+  {
+    "descricao": "612",
+    "status": "Dispon�vel",
+    "valor": 381856.55
+  },
+  {
+    "descricao": "613",
+    "status": "Vendido",
+    "valor": 331398.81
+  },
+  {
+    "descricao": "614",
+    "status": "Vendido",
+    "valor": 331398.81
+  },
+  {
+    "descricao": "615",
+    "status": "Dispon�vel",
+    "valor": 331398.81
+  },
+  {
+    "descricao": "616",
+    "status": "Vendido",
+    "valor": 331398.81
+  },
+  {
+    "descricao": "617",
+    "status": "Dispon�vel",
+    "valor": 361008.07
+  },
+  {
+    "descricao": "618",
+    "status": "Dispon�vel",
+    "valor": 361008.07
+  },
+  {
+    "descricao": "701",
+    "status": "Vendido",
+    "valor": 332560.48
+  },
+  {
+    "descricao": "702",
+    "status": "Vendido",
+    "valor": 332560.48
+  },
+  {
+    "descricao": "703",
+    "status": "Vendido",
+    "valor": 332560.48
+  },
+  {
+    "descricao": "704",
+    "status": "Vendido",
+    "valor": 332560.48
+  },
+  {
+    "descricao": "705",
+    "status": "Dispon�vel",
+    "valor": 332560.48
+  },
+  {
+    "descricao": "706",
+    "status": "Dispon�vel",
+    "valor": 332560.48
+  },
+  {
+    "descricao": "707",
+    "status": "Vendido",
+    "valor": 332560.48
+  },
+  {
+    "descricao": "708",
+    "status": "Vendido",
+    "valor": 332560.48
+  },
+  {
+    "descricao": "709",
+    "status": "Dispon�vel",
+    "valor": 435529.4
+  },
+  {
+    "descricao": "710",
+    "status": "Dispon�vel",
+    "valor": 535270.1
+  },
+  {
+    "descricao": "711",
+    "status": "Vendido",
+    "valor": 563767.44
+  },
+  {
+    "descricao": "712",
+    "status": "Vendido",
+    "valor": 383210.05
+  },
+  {
+    "descricao": "713",
+    "status": "Dispon�vel",
+    "valor": 332560.48
+  },
+  {
+    "descricao": "714",
+    "status": "Vendido",
+    "valor": 332560.48
+  },
+  {
+    "descricao": "715",
+    "status": "Vendido",
+    "valor": 332560.48
+  },
+  {
+    "descricao": "716",
+    "status": "Dispon�vel",
+    "valor": 332560.48
+  },
+  {
+    "descricao": "717",
+    "status": "Dispon�vel",
+    "valor": 362282.32
+  },
+  {
+    "descricao": "718",
+    "status": "Vendido",
+    "valor": 362282.32
+  },
+  {
+    "descricao": "801",
+    "status": "Dispon�vel",
+    "valor": 333722.15
+  },
+  {
+    "descricao": "802",
+    "status": "Dispon�vel",
+    "valor": 333722.15
+  },
+  {
+    "descricao": "803",
+    "status": "Dispon�vel",
+    "valor": 333722.15
+  },
+  {
+    "descricao": "804",
+    "status": "Vendido",
+    "valor": 333722.15
+  },
+  {
+    "descricao": "805",
+    "status": "Vendido",
+    "valor": 333722.15
+  },
+  {
+    "descricao": "806",
+    "status": "Vendido",
+    "valor": 333722.15
+  },
+  {
+    "descricao": "807",
+    "status": "Dispon�vel",
+    "valor": 333722.15
+  },
+  {
+    "descricao": "808",
+    "status": "Vendido",
+    "valor": 333722.15
+  },
+  {
+    "descricao": "809",
+    "status": "Dispon�vel",
+    "valor": 437081.11
+  },
+  {
+    "descricao": "810",
+    "status": "Vendido",
+    "valor": 537199.61
+  },
+  {
+    "descricao": "811",
+    "status": "Vendido",
+    "valor": 565804.89
+  },
+  {
+    "descricao": "812",
+    "status": "Vendido",
+    "valor": 384563.58
+  },
+  {
+    "descricao": "813",
+    "status": "Dispon�vel",
+    "valor": 333722.15
+  },
+  {
+    "descricao": "814",
+    "status": "Vendido",
+    "valor": 333722.15
+  },
+  {
+    "descricao": "815",
+    "status": "Vendido",
+    "valor": 333722.15
+  },
+  {
+    "descricao": "816",
+    "status": "Vendido",
+    "valor": 333722.15
+  },
+  {
+    "descricao": "817",
+    "status": "Dispon�vel",
+    "valor": 363556.58
+  },
+  {
+    "descricao": "818",
+    "status": "Dispon�vel",
+    "valor": 363556.58
+  },
+  {
+    "descricao": "901",
+    "status": "Vendido",
+    "valor": 334883.82
+  },
+  {
+    "descricao": "902",
+    "status": "Vendido",
+    "valor": 334883.82
+  },
+  {
+    "descricao": "903",
+    "status": "Vendido",
+    "valor": 334883.82
+  },
+  {
+    "descricao": "904",
+    "status": "Vendido",
+    "valor": 334883.82
+  },
+  {
+    "descricao": "905",
+    "status": "Vendido",
+    "valor": 334883.82
+  },
+  {
+    "descricao": "906",
+    "status": "Vendido",
+    "valor": 334883.82
+  },
+  {
+    "descricao": "907",
+    "status": "Vendido",
+    "valor": 334883.82
+  },
+  {
+    "descricao": "908",
+    "status": "Vendido",
+    "valor": 334883.82
+  },
+  {
+    "descricao": "909",
+    "status": "Dispon�vel",
+    "valor": 438632.8
+  },
+  {
+    "descricao": "910",
+    "status": "Dispon�vel",
+    "valor": 539129.12
+  },
+  {
+    "descricao": "911",
+    "status": "Vendido",
+    "valor": 567842.35
+  },
+  {
+    "descricao": "912",
+    "status": "Dispon�vel",
+    "valor": 385917.11
+  },
+  {
+    "descricao": "913",
+    "status": "Vendido",
+    "valor": 334883.82
+  },
+  {
+    "descricao": "914",
+    "status": "Vendido",
+    "valor": 334883.82
+  },
+  {
+    "descricao": "915",
+    "status": "Vendido",
+    "valor": 334883.82
+  },
+  {
+    "descricao": "916",
+    "status": "Vendido",
+    "valor": 334883.82
+  },
+  {
+    "descricao": "917",
+    "status": "Dispon�vel",
+    "valor": 364830.82
+  },
+  {
+    "descricao": "918",
+    "status": "Dispon�vel",
+    "valor": 364830.82
+  },
+  {
+    "descricao": "1002",
+    "status": "Dispon�vel",
+    "valor": 385843
+  },
+  {
+    "descricao": "1003",
+    "status": "Vendido",
+    "valor": 334806.71
+  },
+  {
+    "descricao": "1004",
+    "status": "Vendido",
+    "valor": 334806.71
+  },
+  {
+    "descricao": "1005",
+    "status": "Vendido",
+    "valor": 334806.71
+  },
+  {
+    "descricao": "1006",
+    "status": "Vendido",
+    "valor": 334806.71
+  },
+  {
+    "descricao": "1007",
+    "status": "Vendido",
+    "valor": 364755.49
+  },
+  {
+    "descricao": "1008",
+    "status": "Vendido",
+    "valor": 364755.49
+  },
+  {
+    "descricao": "1101",
+    "status": "Dispon�vel",
+    "valor": 335964.08
+  },
+  {
+    "descricao": "1102",
+    "status": "Vendido",
+    "valor": 335964.08
+  },
+  {
+    "descricao": "1103",
+    "status": "Dispon�vel",
+    "valor": 440107.8
+  },
+  {
+    "descricao": "1104",
+    "status": "Vendido",
+    "valor": 540986.48
+  },
+  {
+    "descricao": "1105",
+    "status": "Vendido",
+    "valor": 569808.95
+  },
+  {
+    "descricao": "1106",
+    "status": "Vendido",
+    "valor": 387191.54
+  },
+  {
+    "descricao": "1107",
+    "status": "Vendido",
+    "valor": 335964.08
+  },
+  {
+    "descricao": "1108",
+    "status": "Vendido",
+    "valor": 335964.08
+  },
+  {
+    "descricao": "1109",
+    "status": "Vendido",
+    "valor": 335964.08
+  },
+  {
+    "descricao": "1110",
+    "status": "Vendido",
+    "valor": 335964.08
+  },
+  {
+    "descricao": "1111",
+    "status": "Dispon�vel",
+    "valor": 366025.03
+  },
+  {
+    "descricao": "1112",
+    "status": "Dispon�vel",
+    "valor": 366025.03
+  },
+  {
+    "descricao": "1201",
+    "status": "Vendido",
+    "valor": 337121.48
+  },
+  {
+    "descricao": "1202",
+    "status": "Vendido",
+    "valor": 337121.48
+  },
+  {
+    "descricao": "1203",
+    "status": "Vendido",
+    "valor": 441653.79
+  },
+  {
+    "descricao": "1204",
+    "status": "Dispon�vel",
+    "valor": 542908.88
+  },
+  {
+    "descricao": "1205",
+    "status": "Vendido",
+    "valor": 571838.9
+  },
+  {
+    "descricao": "1206",
+    "status": "Dispon�vel",
+    "valor": 388540.07
+  },
+  {
+    "descricao": "1207",
+    "status": "Vendido",
+    "valor": 337121.48
+  },
+  {
+    "descricao": "1208",
+    "status": "Vendido",
+    "valor": 337121.48
+  },
+  {
+    "descricao": "1209",
+    "status": "Vendido",
+    "valor": 337121.48
+  },
+  {
+    "descricao": "1210",
+    "status": "Vendido",
+    "valor": 337121.48
+  },
+  {
+    "descricao": "1211",
+    "status": "Dispon�vel",
+    "valor": 367294.59
+  },
+  {
+    "descricao": "1212",
+    "status": "Dispon�vel",
+    "valor": 367294.59
+  },
+  {
+    "descricao": "1301",
+    "status": "Vendido",
+    "valor": 338278.85
+  },
+  {
+    "descricao": "1302",
+    "status": "Vendido",
+    "valor": 338278.85
+  },
+  {
+    "descricao": "1303",
+    "status": "Vendido",
+    "valor": 338278.85
+  },
+  {
+    "descricao": "1304",
+    "status": "Dispon�vel",
+    "valor": 338278.85
+  },
+  {
+    "descricao": "1305",
+    "status": "Vendido",
+    "valor": 338278.85
+  },
+  {
+    "descricao": "1306",
+    "status": "Vendido",
+    "valor": 338278.85
+  },
+  {
+    "descricao": "1307",
+    "status": "Dispon�vel",
+    "valor": 443199.77
+  },
+  {
+    "descricao": "1308",
+    "status": "Dispon�vel",
+    "valor": 544831.27
+  },
+  {
+    "descricao": "1309",
+    "status": "Vendido",
+    "valor": 573868.84
+  },
+  {
+    "descricao": "1310",
+    "status": "Vendido",
+    "valor": 389888.61
+  },
+  {
+    "descricao": "1311",
+    "status": "Vendido",
+    "valor": 338278.85
+  },
+  {
+    "descricao": "1312",
+    "status": "Vendido",
+    "valor": 338278.85
+  },
+  {
+    "descricao": "1313",
+    "status": "Dispon�vel",
+    "valor": 338278.85
+  },
+  {
+    "descricao": "1314",
+    "status": "Vendido",
+    "valor": 338278.85
+  },
+  {
+    "descricao": "1315",
+    "status": "Dispon�vel",
+    "valor": 338278.85
+  },
+  {
+    "descricao": "1316",
+    "status": "Dispon�vel",
+    "valor": 338278.85
+  },
+  {
+    "descricao": "1401",
+    "status": "Vendido",
+    "valor": 339436.25
+  },
+  {
+    "descricao": "1402",
+    "status": "Vendido",
+    "valor": 339436.25
+  },
+  {
+    "descricao": "1403",
+    "status": "Vendido",
+    "valor": 339436.25
+  },
+  {
+    "descricao": "1404",
+    "status": "Vendido",
+    "valor": 339436.25
+  },
+  {
+    "descricao": "1405",
+    "status": "Dispon�vel",
+    "valor": 339436.25
+  },
+  {
+    "descricao": "1406",
+    "status": "Dispon�vel",
+    "valor": 339436.25
+  },
+  {
+    "descricao": "1407",
+    "status": "Dispon�vel",
+    "valor": 444745.75
+  },
+  {
+    "descricao": "1408",
+    "status": "Dispon�vel",
+    "valor": 546753.67
+  },
+  {
+    "descricao": "1409",
+    "status": "Vendido",
+    "valor": 575898.79
+  },
+  {
+    "descricao": "1410",
+    "status": "Vendido",
+    "valor": 391237.13
+  },
+  {
+    "descricao": "1411",
+    "status": "Dispon�vel",
+    "valor": 339436.25
+  },
+  {
+    "descricao": "1412",
+    "status": "Vendido",
+    "valor": 339436.25
+  },
+  {
+    "descricao": "1413",
+    "status": "Vendido",
+    "valor": 339436.25
+  },
+  {
+    "descricao": "1414",
+    "status": "Vendido",
+    "valor": 339436.25
+  },
+  {
+    "descricao": "1415",
+    "status": "Dispon�vel",
+    "valor": 339436.25
+  },
+  {
+    "descricao": "1416",
+    "status": "Dispon�vel",
+    "valor": 339436.25
+  },
+  {
+    "descricao": "1501",
+    "status": "Dispon�vel",
+    "valor": 340593.63
+  },
+  {
+    "descricao": "1502",
+    "status": "Dispon�vel",
+    "valor": 340593.63
+  },
+  {
+    "descricao": "1503",
+    "status": "Vendido",
+    "valor": 340593.63
+  },
+  {
+    "descricao": "1504",
+    "status": "Vendido",
+    "valor": 340593.63
+  },
+  {
+    "descricao": "1505",
+    "status": "Vendido",
+    "valor": 340593.63
+  },
+  {
+    "descricao": "1506",
+    "status": "Dispon�vel",
+    "valor": 340593.63
+  },
+  {
+    "descricao": "1507",
+    "status": "Vendido",
+    "valor": 446291.73
+  },
+  {
+    "descricao": "1508",
+    "status": "Dispon�vel",
+    "valor": 548676.07
+  },
+  {
+    "descricao": "1509",
+    "status": "Vendido",
+    "valor": 577928.73
+  },
+  {
+    "descricao": "1510",
+    "status": "Dispon�vel",
+    "valor": 392585.68
+  },
+  {
+    "descricao": "1511",
+    "status": "Dispon�vel",
+    "valor": 340593.63
+  },
+  {
+    "descricao": "1512",
+    "status": "Dispon�vel",
+    "valor": 340593.63
+  },
+  {
+    "descricao": "1513",
+    "status": "Vendido",
+    "valor": 340593.63
+  },
+  {
+    "descricao": "1514",
+    "status": "Vendido",
+    "valor": 340593.63
+  },
+  {
+    "descricao": "1515",
+    "status": "Vendido",
+    "valor": 340593.63
+  },
+  {
+    "descricao": "1516",
+    "status": "Vendido",
+    "valor": 340593.63
+  },
+  {
+    "descricao": "1601",
+    "status": "Dispon�vel",
+    "valor": 341751.03
+  },
+  {
+    "descricao": "1602",
+    "status": "Vendido",
+    "valor": 341751.03
+  },
+  {
+    "descricao": "1603",
+    "status": "Vendido",
+    "valor": 341751.03
+  },
+  {
+    "descricao": "1604",
+    "status": "Vendido",
+    "valor": 341751.03
+  },
+  {
+    "descricao": "1605",
+    "status": "Vendido",
+    "valor": 341751.03
+  },
+  {
+    "descricao": "1606",
+    "status": "Vendido",
+    "valor": 341751.03
+  },
+  {
+    "descricao": "1607",
+    "status": "Dispon�vel",
+    "valor": 447837.72
+  },
+  {
+    "descricao": "1608",
+    "status": "Dispon�vel",
+    "valor": 550598.46
+  },
+  {
+    "descricao": "1609",
+    "status": "Vendido",
+    "valor": 579958.66
+  },
+  {
+    "descricao": "1610",
+    "status": "Vendido",
+    "valor": 393934.21
+  },
+  {
+    "descricao": "1611",
+    "status": "Dispon�vel",
+    "valor": 341751.03
+  },
+  {
+    "descricao": "1612",
+    "status": "Dispon�vel",
+    "valor": 341751.03
+  },
+  {
+    "descricao": "1613",
+    "status": "Vendido",
+    "valor": 341751.03
+  },
+  {
+    "descricao": "1614",
+    "status": "Dispon�vel",
+    "valor": 341751.03
+  },
+  {
+    "descricao": "1615",
+    "status": "Vendido",
+    "valor": 341751.03
+  },
+  {
+    "descricao": "1616",
+    "status": "Vendido",
+    "valor": 341751.03
+  },
+  {
+    "descricao": "1701",
+    "status": "Vendido",
+    "valor": 342908.4
+  },
+  {
+    "descricao": "1702",
+    "status": "Dispon�vel",
+    "valor": 342908.4
+  },
+  {
+    "descricao": "1703",
+    "status": "Dispon�vel",
+    "valor": 342908.4
+  },
+  {
+    "descricao": "1704",
+    "status": "Vendido",
+    "valor": 342908.4
+  },
+  {
+    "descricao": "1705",
+    "status": "Dispon�vel",
+    "valor": 342908.4
+  },
+  {
+    "descricao": "1706",
+    "status": "Dispon�vel",
+    "valor": 342908.4
+  },
+  {
+    "descricao": "1707",
+    "status": "Dispon�vel",
+    "valor": 449383.7
+  },
+  {
+    "descricao": "1708",
+    "status": "Dispon�vel",
+    "valor": 552520.85
+  },
+  {
+    "descricao": "1709",
+    "status": "Vendido",
+    "valor": 581988.61
+  },
+  {
+    "descricao": "1710",
+    "status": "Dispon�vel",
+    "valor": 395282.74
+  },
+  {
+    "descricao": "1711",
+    "status": "Dispon�vel",
+    "valor": 342908.4
+  },
+  {
+    "descricao": "1712",
+    "status": "Vendido",
+    "valor": 342908.4
+  },
+  {
+    "descricao": "1713",
+    "status": "Dispon�vel",
+    "valor": 342908.4
+  },
+  {
+    "descricao": "1714",
+    "status": "Dispon�vel",
+    "valor": 342908.4
+  },
+  {
+    "descricao": "1715",
+    "status": "Dispon�vel",
+    "valor": 342908.4
+  },
+  {
+    "descricao": "1716",
+    "status": "Dispon�vel",
+    "valor": 342908.4
+  },
+  {
+    "descricao": "1801",
+    "status": "Dispon�vel",
+    "valor": 346959.25
+  },
+  {
+    "descricao": "1802",
+    "status": "Vendido",
+    "valor": 346959.25
+  },
+  {
+    "descricao": "1803",
+    "status": "Dispon�vel",
+    "valor": 346959.25
+  },
+  {
+    "descricao": "1804",
+    "status": "Vendido",
+    "valor": 346959.25
+  },
+  {
+    "descricao": "1805",
+    "status": "Vendido",
+    "valor": 346959.25
+  },
+  {
+    "descricao": "1806",
+    "status": "Dispon�vel",
+    "valor": 346959.25
+  },
+  {
+    "descricao": "1807",
+    "status": "Dispon�vel",
+    "valor": 454794.63
+  },
+  {
+    "descricao": "1808",
+    "status": "Dispon�vel",
+    "valor": 559249.24
+  },
+  {
+    "descricao": "1809",
+    "status": "Vendido",
+    "valor": 589093.41
+  },
+  {
+    "descricao": "1810",
+    "status": "Dispon�vel",
+    "valor": 400002.61
+  },
+  {
+    "descricao": "1811",
+    "status": "Dispon�vel",
+    "valor": 346959.25
+  },
+  {
+    "descricao": "1812",
+    "status": "Vendido",
+    "valor": 346959.25
+  },
+  {
+    "descricao": "1813",
+    "status": "Dispon�vel",
+    "valor": 346959.25
+  },
+  {
+    "descricao": "1814",
+    "status": "Vendido",
+    "valor": 346959.25
+  },
+  {
+    "descricao": "1815",
+    "status": "Vendido",
+    "valor": 346959.25
+  },
+  {
+    "descricao": "1816",
+    "status": "Vendido",
+    "valor": 346959.25
+  }
+]

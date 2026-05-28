@@ -1,0 +1,21 @@
+{
+  "name": "blow-extract-runner",
+  "version": "1.0.0",
+  "description": "Runner de extração de tabelas de vendas imobiliárias (Blow) — roda uma skill contra PDF(s) e imprime o JSON canônico. Espelhado no protótipo orbit-anthropic-test, porém enxuto.",
+  "type": "module",
+  "scripts": {
+    "extract": "tsx src/index.ts"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.54.0",
+    "commander": "^12.0.0",
+    "dotenv": "^16.4.0",
+    "xlsx": "^0.18.5",
+    "zod": "^3.22.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "tsx": "^4.7.0",
+    "typescript": "^5.3.0"
+  }
+}

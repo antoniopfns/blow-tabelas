@@ -1,0 +1,20 @@
+# Segredos
+.env
+
+# Cache Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# Saídas locais
+outputs/
+*.log
+
+# IDE
+.vscode/
+.idea/
+
+# PDFs de teste (comente esta linha se quiser versionar PDFs no repo)
+pdfs_teste/*.pdf

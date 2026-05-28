@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fluxo dos Testes — ORBIT Anthropic</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      font-size: 13px;
+      line-height: 1.65;
+      color: #1a1a2e;
+      background: #fff;
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 48px 48px 80px;
+    }
+
+    /* ── tipografia ── */
+    h1 { font-size: 26px; font-weight: 700; color: #0d1b2a; margin-bottom: 6px; }
+    h2 { font-size: 17px; font-weight: 700; color: #0d1b2a; margin: 36px 0 12px;
+         padding-bottom: 5px; border-bottom: 2px solid #3a86ff; }
+    h3 { font-size: 14px; font-weight: 700; color: #0d1b2a; margin: 22px 0 8px; }
+    p  { margin-bottom: 10px; }
+    ul, ol { margin: 8px 0 10px 22px; }
+    li { margin-bottom: 4px; }
+    strong { color: #0d1b2a; }
+
+    /* ── cabeçalho do documento ── */
+    .doc-header {
+      border-bottom: 3px solid #3a86ff;
+      padding-bottom: 18px;
+      margin-bottom: 32px;
+    }
+    .doc-header .subtitle {
+      font-size: 13px;
+      color: #555;
+      margin-top: 4px;
+    }
+    .doc-header .meta {
+      font-size: 11px;
+      color: #888;
+      margin-top: 10px;
+    }
+
+    /* ── cards de modo ── */
+    .mode-card {
+      border-radius: 8px;
+      padding: 20px 24px;
+      margin: 16px 0 24px;
+    }
+    .mode-card.no-tools { background: #f0f4ff; border-left: 5px solid #3a86ff; }
+    .mode-card.with-tools { background: #f0fff4; border-left: 5px solid #2ecc71; }
+    .mode-card.compare { background: #fffbf0; border-left: 5px solid #f39c12; }
+    .mode-card h3 { margin-top: 0; }
+
+    /* ── fluxo passo a passo ── */
+    .flow {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+      margin: 16px 0;
+    }
+    .step {
+      display: flex;
+      gap: 16px;
+      position: relative;
+    }
+    .step:not(:last-child)::before {
+      content: '';
+      position: absolute;
+      left: 15px;
+      top: 32px;
+      bottom: 0;
+      width: 2px;
+      background: #d0d8f0;
+    }
+    .step-num {
+      width: 32px;
+      height: 32px;
+      min-width: 32px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 13px;
+      color: #fff;
+      background: #3a86ff;
+      z-index: 1;
+      margin-top: 2px;
+    }
+    .with-tools .step-num { background: #2ecc71; }
+    .step-body {
+      padding: 4px 0 20px;
+    }
+    .step-body strong { display: block; margin-bottom: 2px; }
+
+    /* ── caixas de código ── */
+    pre, code {
+      font-family: 'Cascadia Code', 'Consolas', monospace;
+      font-size: 11.5px;
+    }
+    pre {
+      background: #1e1e2e;
+      color: #cdd6f4;
+      border-radius: 6px;
+      padding: 14px 16px;
+      overflow-x: auto;
+      margin: 10px 0 14px;
+      line-height: 1.55;
+    }
+    code {
+      background: #eef2ff;
+      color: #3a3a7c;
+      padding: 1px 5px;
+      border-radius: 3px;
+      font-size: 11.5px;
+    }
+    pre code { background: none; color: inherit; padding: 0; border-radius: 0; font-size: inherit; }
+
+    /* ── syntax highlight manual ── */
+    .kw  { color: #cba6f7; }   /* keywords */
+    .str { color: #a6e3a1; }   /* strings */
+    .num { color: #fab387; }   /* numbers */
+    .cmt { color: #6c7086; font-style: italic; }
+    .key { color: #89b4fa; }   /* json keys */
+    .typ { color: #89dceb; }   /* types */
+
+    /* ── tabelas ── */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 12px 0 18px;
+      font-size: 12px;
+    }
+    th {
+      background: #eef2ff;
+      text-align: left;
+      padding: 7px 10px;
+      font-weight: 700;
+      border: 1px solid #cdd3f0;
+      color: #0d1b2a;
+    }
+    td {
+      padding: 6px 10px;
+      border: 1px solid #dde2f0;
+      vertical-align: top;
+    }
+    tr:nth-child(even) td { background: #f7f9ff; }
+
+    /* ── badges ── */
+    .badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 20px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.3px;
+    }
+    .badge-blue   { background: #dbeafe; color: #1e40af; }
+    .badge-green  { background: #dcfce7; color: #15803d; }
+    .badge-yellow { background: #fef9c3; color: #854d0e; }
+    .badge-red    { background: #fee2e2; color: #991b1b; }
+    .badge-gray   { background: #f1f5f9; color: #475569; }
+
+    /* ── callouts ── */
+    .callout {
+      border-radius: 6px;
+      padding: 12px 16px;
+      margin: 14px 0;
+      font-size: 12.5px;
+    }
+    .callout-info    { background: #eff6ff; border-left: 4px solid #3b82f6; }
+    .callout-warn    { background: #fffbeb; border-left: 4px solid #f59e0b; }
+    .callout-danger  { background: #fef2f2; border-left: 4px solid #ef4444; }
+    .callout-success { background: #f0fdf4; border-left: 4px solid #22c55e; }
+
+    /* ── diagrama de diferença ── */
+    .diff-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin: 16px 0;
+    }
+    .diff-col {
+      border-radius: 8px;
+      padding: 16px;
+    }
+    .diff-col.left  { background: #f0f4ff; border: 1px solid #c7d7ff; }
+    .diff-col.right { background: #f0fff4; border: 1px solid #b7f0cc; }
+    .diff-col h4 {
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 10px;
+      padding-bottom: 6px;
+      border-bottom: 2px solid;
+    }
+    .diff-col.left h4  { color: #1d4ed8; border-color: #3a86ff; }
+    .diff-col.right h4 { color: #15803d; border-color: #2ecc71; }
+
+    /* ── schema box ── */
+    .schema-box {
+      background: #1e1e2e;
+      border-radius: 8px;
+      padding: 16px;
+      margin: 12px 0;
+      font-family: 'Cascadia Code', 'Consolas', monospace;
+      font-size: 11px;
+      color: #cdd6f4;
+      line-height: 1.6;
+    }
+
+    /* ── print ── */
+    @media print {
+      body { padding: 20px 28px; font-size: 12px; max-width: 100%; }
+      h2 { break-before: auto; }
+      .step:not(:last-child)::before { display: none; }
+      pre { white-space: pre-wrap; word-break: break-word; }
+      .diff-grid { grid-template-columns: 1fr 1fr; }
+      a { text-decoration: none; color: inherit; }
+    }
+
+    .page-break { break-before: page; }
+
+    /* ── rodapé ── */
+    footer {
+      margin-top: 60px;
+      padding-top: 16px;
+      border-top: 1px solid #e0e0e0;
+      font-size: 11px;
+      color: #aaa;
+    }
+  </style>
+</head>
+<body>
+
+<!-- ════════════════════════════════════════ CAPA ════════════════════════════════════════ -->
+
+<div class="doc-header">
+  <h1>Fluxo dos Testes — ORBIT Anthropic</h1>
+  <p class="subtitle">Extração da tabela de vendas via API da Anthropic em dois modos: sem tools e com tools</p>
+  <p class="meta">Projeto: <code>orbit-anthropic-test</code> &nbsp;·&nbsp; Data: Maio 2026 &nbsp;·&nbsp; SDK: @anthropic-ai/sdk</p>
+</div>
+
+<!-- ════════════════════════════════════════ 1. VISÃO GERAL ════════════════════════════════════════ -->
+
+<h2>1. Visão Geral do Projeto</h2>
+
+<p>O projeto <strong>orbit-anthropic-test</strong> é um CLI em TypeScript que envia dois PDFs do empreendimento ORBIT para a API da Anthropic e extrai uma lista estruturada de unidades imobiliárias. O objetivo é comparar dois mecanismos de resposta do modelo:</p>
+
+<div class="diff-grid">
+  <div class="diff-col left">
+    <h4>Modo sem tools (no-tools)</h4>
+    <ul>
+      <li>O modelo responde em <strong>texto livre</strong></li>
+      <li>O código faz <code>JSON.parse</code> da resposta</li>
+      <li>Mais frágil: o modelo pode quebrar o formato</li>
+      <li>Útil como baseline</li>
+    </ul>
+  </div>
+  <div class="diff-col right">
+    <h4>Modo com tools (with-tools)</h4>
+    <ul>
+      <li>O modelo preenche um <strong>schema estruturado</strong></li>
+      <li>O código lê <code>tool_use.input</code> direto</li>
+      <li>Mais robusto: o schema garante o formato</li>
+      <li>Inclui log de execução do modelo</li>
+    </ul>
+  </div>
+</div>
+
+<p>Ambos os modos usam a mesma skill (<code>orbit-tabela.md</code>), os mesmos PDFs e o mesmo modelo — a única diferença é a forma como a resposta é obtida.</p>
+
+<table>
+  <tr>
+    <th>Componente</th><th>Tecnologia</th><th>Função</th>
+  </tr>
+  <tr><td>CLI</td><td>commander</td><td>Aceita <code>--mode</code>, <code>--skill</code>, <code>--tabela</code>, <code>--espelho</code>, <code>--model</code>, <code>--max-tokens</code></td></tr>
+  <tr><td>Execução TypeScript</td><td>tsx</td><td>Roda <code>.ts</code> direto sem compilar para <code>.js</code></td></tr>
+  <tr><td>API LLM</td><td>@anthropic-ai/sdk</td><td>Envia PDFs e recebe a extração</td></tr>
+  <tr><td>Validação</td><td>zod</td><td>Garante que a resposta tem o schema correto</td></tr>
+  <tr><td>Variáveis de ambiente</td><td>dotenv (override: true)</td><td>Lê <code>ANTHROPIC_API_KEY</code> e <code>ANTHROPIC_MODEL</code> do <code>.env</code></td></tr>
+</table>
+
+<!-- ════════════════════════════════════════ 2. ENTRADA ════════════════════════════════════════ -->
+
+<h2>2. Entradas do Sistema</h2>
+
+<h3>2.1 PDFs</h3>
+
+<table>
+  <tr><th>Arquivo</th><th>Conteúdo</th><th>O que o modelo extrai</th></tr>
+  <tr>
+    <td><code>input/tabela.pdf</code></td>
+    <td>Tabela de preços<br><em>Cabeçalho: Pav | m² | Entrada | MENSAIS | INTERMEDIARIAS | FINANCIAMENTO | TOTAL</em></td>
+    <td>O valor da coluna <strong>TOTAL</strong> associado ao par <strong>(PAV, m²)</strong></td>
+  </tr>
+  <tr>
+    <td><code>input/espelho.pdf</code></td>
+    <td>Espelho visual com quadrados coloridos por status</td>
+    <td>A lista de apartamentos, a área de cada um e a cor do quadrado (= status)</td>
+  </tr>
+</table>
+
+<p>Os PDFs são lidos do disco como <code>Buffer</code>, convertidos para Base64 e enviados à API como blocos <code>document</code> — sem nenhum OCR ou parsing local.</p>
+
+<h3>2.2 Skill ORBIT (<code>skills/orbit-tabela.md</code>)</h3>
+
+<p>O conteúdo completo do arquivo markdown é enviado como <code>system prompt</code>. Ele instrui o modelo sobre:</p>
+<ul>
+  <li>Por que a ORBIT é um <strong>Formato C</strong> (matriz PAV × m², não lista por unidade)</li>
+  <li>Como derivar o PAV a partir do número do apartamento</li>
+  <li>Mapeamento de área inteira do espelho → área decimal da tabela (<code>27 → 27,55</code>, etc.)</li>
+  <li>Mapeamento de cor → status (<code>Verde → "Disponível"</code>, <code>Preto/Roxo → "Vendido"</code>)</li>
+  <li>Que a Loja 1 / Térreo deve ser ignorada</li>
+  <li>Validações anti-erro específicas da ORBIT</li>
+</ul>
+
+<!-- ════════════════════════════════════════ 3. FLUXO SEM TOOLS ════════════════════════════════════════ -->
+
+<h2 class="page-break">3. Fluxo: Modo Sem Tools (<code>--mode no-tools</code>)</h2>
+
+<div class="mode-card no-tools">
+  <h3>🔵 no-tools — JSON textual puro</h3>
+  <p>O request à API <strong>não inclui</strong> <code>tools</code> nem <code>tool_choice</code>. O modelo responde em texto livre e o código faz o parse.</p>
+</div>
+
+<div class="flow">
+
+  <div class="step">
+    <div class="step-num">1</div>
+    <div class="step-body">
+      <strong>Leitura dos arquivos</strong>
+      Skill lida de <code>skills/orbit-tabela.md</code> como string UTF-8.<br>
+      PDFs lidos como <code>Buffer</code> e convertidos para Base64.
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="step-num">2</div>
+    <div class="step-body">
+      <strong>Montagem do request</strong>
+      O request é montado com três blocos de conteúdo na mensagem do usuário:
+<pre><code><span class="cmt">// messages[0].content</span>
+[
+  { <span class="key">"type"</span>: <span class="str">"document"</span>, <span class="key">"source"</span>: { <span class="key">"type"</span>: <span class="str">"base64"</span>, <span class="key">"media_type"</span>: <span class="str">"application/pdf"</span>, <span class="key">"data"</span>: tabelaBase64 } },
+  { <span class="key">"type"</span>: <span class="str">"document"</span>, <span class="key">"source"</span>: { <span class="key">"type"</span>: <span class="str">"base64"</span>, <span class="key">"media_type"</span>: <span class="str">"application/pdf"</span>, <span class="key">"data"</span>: espelhoBase64 } },
+  { <span class="key">"type"</span>: <span class="str">"text"</span>, <span class="key">"text"</span>: <span class="str">"Retorne APENAS um array JSON válido, sem markdown..."</span> }
+]</code></pre>
+      <strong>Campos ausentes no request (intencional):</strong> <code>tools</code>, <code>tool_choice</code>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="step-num">3</div>
+    <div class="step-body">
+      <strong>Chamada à API via streaming</strong>
+<pre><code><span class="kw">const</span> stream = <span class="kw">await</span> client.messages.stream({
+  model,
+  max_tokens,
+  <span class="key">system</span>: conteúdo_de_orbit_tabela_md,
+  <span class="key">messages</span>: [{ <span class="key">role</span>: <span class="str">"user"</span>, content }],
+  <span class="cmt">// ← sem tools, sem tool_choice</span>
+});
+<span class="kw">const</span> message = <span class="kw">await</span> stream.finalMessage();</code></pre>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="step-num">4</div>
+    <div class="step-body">
+      <strong>Extração da resposta</strong>
+      O modelo retorna um bloco <code>text</code>. O código une todos os blocos de texto, remove resíduos de markdown (blocos <code>```json ... ```</code>) e chama <code>JSON.parse</code>.
+<pre><code><span class="kw">const</span> textBlocks = message.content
+  .filter(b => b.type === <span class="str">"text"</span>)
+  .map(b => b.text)
+  .join(<span class="str">"\n"</span>);
+
+<span class="kw">const</span> cleaned = stripMarkdownJson(textBlocks);
+<span class="kw">const</span> rawParsed = JSON.parse(cleaned);</code></pre>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="step-num">5</div>
+    <div class="step-body">
+      <strong>Validação com Zod</strong>
+      O array parseado é validado contra o schema <code>UnidadeOrbitSchema</code>:
+      <ul>
+        <li><code>descricao</code>: string não vazia</li>
+        <li><code>status</code>: enum <code>"Disponível" | "Reservado" | "Vendido" | "REVISAR_MANUALMENTE"</code></li>
+        <li><code>valor</code>: number</li>
+      </ul>
+      Verificações extras: ausência de Loja 1, menor valor positivo > 100.000.
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="step-num">6</div>
+    <div class="step-body">
+      <strong>Ordenação e print</strong>
+      Unidades ordenadas numericamente por <code>descricao</code>. Resumo e uso da API impressos no terminal. Resultado salvo em <code>outputs/no-tools.json</code>.
+    </div>
+  </div>
+
+</div>
+
+<div class="callout callout-warn">
+  <strong>⚠️ Ponto frágil do modo sem tools:</strong> se o modelo incluir texto explicativo antes ou depois do JSON, ou usar formatação markdown, o <code>JSON.parse</code> vai falhar. O código trata os casos mais comuns (blocos de código), mas respostas muito fora do formato causam erro de parse.
+</div>
+
+<!-- ════════════════════════════════════════ 4. FLUXO COM TOOLS ════════════════════════════════════════ -->
+
+<h2 class="page-break">4. Fluxo: Modo Com Tools (<code>--mode tools</code>)</h2>
+
+<div class="mode-card with-tools">
+  <h3>🟢 with-tools — saída estruturada via tool_use</h3>
+  <p>O request inclui a declaração da tool <code>emit_orbit_unidades</code> e o campo <code>tool_choice</code> forçando o modelo a chamá-la. O resultado vem em <code>tool_use.input</code>, já no formato correto.</p>
+</div>
+
+<div class="flow with-tools">
+
+  <div class="step">
+    <div class="step-num">1</div>
+    <div class="step-body">
+      <strong>Leitura dos arquivos</strong>
+      Idêntico ao modo sem tools. Skill + PDFs lidos do disco.
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="step-num">2</div>
+    <div class="step-body">
+      <strong>Montagem do request com a tool declarada</strong>
+      O request inclui dois campos adicionais: <code>tools</code> (declaração do schema) e <code>tool_choice</code> (força a chamada):
+<pre><code><span class="kw">await</span> client.messages.stream({
+  model,
+  max_tokens,
+  <span class="key">system</span>: conteúdo_de_orbit_tabela_md,
+  <span class="key">messages</span>: [{ <span class="key">role</span>: <span class="str">"user"</span>, content }],
+  <span class="key">tools</span>: [orbitTool],                          <span class="cmt">// ← schema da tool</span>
+  <span class="key">tool_choice</span>: { <span class="key">type</span>: <span class="str">"tool"</span>, <span class="key">name</span>: <span class="str">"emit_orbit_unidades"</span> } <span class="cmt">// ← força a chamada</span>
+});</code></pre>
+      O prompt do usuário instrui o modelo a não responder em texto livre e chamar a tool.
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="step-num">3</div>
+    <div class="step-body">
+      <strong>Processamento pelo modelo</strong>
+      O modelo lê os dois PDFs, aplica a skill ORBIT e, em vez de responder em texto, preenche os campos da tool. A API retorna um bloco <code>tool_use</code> no <code>message.content</code>:
+<pre><code>{
+  <span class="key">"type"</span>: <span class="str">"tool_use"</span>,
+  <span class="key">"id"</span>: <span class="str">"toolu_01..."</span>,
+  <span class="key">"name"</span>: <span class="str">"emit_orbit_unidades"</span>,
+  <span class="key">"input"</span>: {
+    <span class="key">"unidades"</span>: [ ... ],  <span class="cmt">// array com todos os apartamentos</span>
+    <span class="key">"log"</span>: { ... }       <span class="cmt">// contagens e inconsistências</span>
+  }
+}</code></pre>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="step-num">4</div>
+    <div class="step-body">
+      <strong>Extração do bloco tool_use</strong>
+<pre><code><span class="kw">const</span> toolUseBlock = message.content.find(
+  b => b.type === <span class="str">"tool_use"</span> && b.name === <span class="str">"emit_orbit_unidades"</span>
+);
+
+<span class="kw">const</span> toolInput = ToolInputSchema.parse(toolUseBlock.input);
+<span class="kmt">// toolInput.unidades → array de unidades</span>
+<span class="cmt">// toolInput.log      → contagens + inconsistências</span></code></pre>
+      <strong>Não há JSON.parse manual</strong> — o SDK entrega o <code>input</code> como objeto JavaScript diretamente.
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="step-num">5</div>
+    <div class="step-body">
+      <strong>Validação, ordenação e print</strong>
+      Mesmo fluxo de validação do modo sem tools. Adicionalmente, o log do modelo é impresso (inconsistências, contagens por status). Resultado salvo em <code>outputs/tools.json</code>.
+    </div>
+  </div>
+
+</div>
+
+<div class="callout callout-success">
+  <strong>✅ Vantagem do modo com tools:</strong> o schema da tool age como um contrato. O modelo não pode retornar string onde o schema exige number, nem usar um valor de status fora do enum. Erros de formato são eliminados antes de chegar ao código.
+</div>
+
+<!-- ════════════════════════════════════════ 5. TOOLS DISPONÍVEIS ════════════════════════════════════════ -->
+
+<h2 class="page-break">5. Tools Disponíveis</h2>
+
+<p>O projeto declara uma única tool. Ela não executa nenhuma função externa — é usada exclusivamente como <strong>schema de saída estruturada</strong>.</p>
+
+<h3>5.1 <code>emit_orbit_unidades</code></h3>
+
+<table>
+  <tr><th>Atributo</th><th>Valor</th></tr>
+  <tr><td>Nome</td><td><code>emit_orbit_unidades</code></td></tr>
+  <tr><td>Propósito</td><td>Estruturar o resultado final da extração da tabela ORBIT</td></tr>
+  <tr><td>Quando é chamada</td><td>Ao final da análise dos dois PDFs, depois de aplicar a skill</td></tr>
+  <tr><td>Execução real</td><td>Nenhuma — o código apenas lê o <code>input</code> retornado pelo modelo</td></tr>
+</table>
+
+<h3>5.2 Schema completo da tool</h3>
+
+<div class="schema-box">
+<span class="key">"input_schema"</span>: {<br>
+&nbsp;&nbsp;<span class="key">"type"</span>: <span class="str">"object"</span>,<br>
+&nbsp;&nbsp;<span class="key">"additionalProperties"</span>: <span class="kw">false</span>,<br>
+&nbsp;&nbsp;<span class="key">"required"</span>: [<span class="str">"unidades"</span>, <span class="str">"log"</span>],<br>
+&nbsp;&nbsp;<span class="key">"properties"</span>: {<br>
+<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="key">"unidades"</span>: {<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="key">"type"</span>: <span class="str">"array"</span>,<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="key">"description"</span>: <span class="str">"Array final de unidades ORBIT, ordenado numericamente por descricao."</span>,<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="key">"items"</span>: {<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="key">"type"</span>: <span class="str">"object"</span>, <span class="key">"additionalProperties"</span>: <span class="kw">false</span>,<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="key">"required"</span>: [<span class="str">"descricao"</span>, <span class="str">"status"</span>, <span class="str">"valor"</span>],<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="key">"properties"</span>: {<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="key">"descricao"</span>: { <span class="key">"type"</span>: <span class="str">"string"</span> },  <span class="cmt">// ex: "918", "1810"</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="key">"status"</span>: {<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="key">"type"</span>: <span class="str">"string"</span>,<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="key">"enum"</span>: [<span class="str">"Disponível"</span>, <span class="str">"Reservado"</span>, <span class="str">"Vendido"</span>, <span class="str">"REVISAR_MANUALMENTE"</span>]<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;},<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="key">"valor"</span>: { <span class="key">"type"</span>: <span class="str">"number"</span> }  <span class="cmt">// ex: 364830.82</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}<br>
+&nbsp;&nbsp;&nbsp;&nbsp;},<br>
+<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="key">"log"</span>: {<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="key">"type"</span>: <span class="str">"object"</span>, <span class="key">"additionalProperties"</span>: <span class="kw">false</span>,<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="key">"required"</span>: [<span class="str">"total_unidades"</span>, <span class="str">"disponivel"</span>, <span class="str">"reservado"</span>, <span class="str">"vendido"</span>, <span class="str">"revisar_manualmente"</span>, <span class="str">"inconsistencias"</span>],<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="key">"properties"</span>: {<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="key">"total_unidades"</span>:     { <span class="key">"type"</span>: <span class="str">"number"</span> },<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="key">"disponivel"</span>:         { <span class="key">"type"</span>: <span class="str">"number"</span> },<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="key">"reservado"</span>:          { <span class="key">"type"</span>: <span class="str">"number"</span> },<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="key">"vendido"</span>:            { <span class="key">"type"</span>: <span class="str">"number"</span> },<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="key">"revisar_manualmente"</span>: { <span class="key">"type"</span>: <span class="str">"number"</span> },<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="key">"inconsistencias"</span>:    { <span class="key">"type"</span>: <span class="str">"array"</span>, <span class="key">"items"</span>: { <span class="key">"type"</span>: <span class="str">"string"</span> } }<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}<br>
+&nbsp;&nbsp;&nbsp;&nbsp;}<br>
+&nbsp;&nbsp;}<br>
+}
+</div>
+
+<h3>5.3 Campos do objeto <code>log</code></h3>
+
+<table>
+  <tr><th>Campo</th><th>Tipo</th><th>Descrição</th></tr>
+  <tr><td><code>total_unidades</code></td><td>number</td><td>Total de apartamentos extraídos (esperado: ~289)</td></tr>
+  <tr><td><code>disponivel</code></td><td>number</td><td>Contagem de unidades com status "Disponível" (esperado: ~152)</td></tr>
+  <tr><td><code>reservado</code></td><td>number</td><td>Contagem de unidades com status "Reservado" (esperado: 0)</td></tr>
+  <tr><td><code>vendido</code></td><td>number</td><td>Contagem de unidades com status "Vendido" (esperado: ~137)</td></tr>
+  <tr><td><code>revisar_manualmente</code></td><td>number</td><td>Contagem de unidades com cor ambígua (esperado: 0)</td></tr>
+  <tr><td><code>inconsistencias</code></td><td>string[]</td><td>Lista de problemas encontrados pelo modelo durante a extração</td></tr>
+</table>
+
+<h3>5.4 Por que uma só tool?</h3>
+
+<p>Neste projeto a tool funciona como <strong>schema de resposta forçada</strong>, não como uma função que o código executa. O fluxo é:</p>
+
+<ol>
+  <li>Código declara a tool com seu schema</li>
+  <li>API envia o schema para o modelo junto com os PDFs</li>
+  <li>Modelo analisa os PDFs e preenche os campos do schema</li>
+  <li>API devolve <code>tool_use.input</code> com os dados preenchidos</li>
+  <li>Código lê o objeto — sem executar nenhuma função</li>
+</ol>
+
+<div class="callout callout-info">
+  <strong>ℹ️ Diferença de uso de tools:</strong> em aplicações agênticas, o modelo chama a tool, o código a executa (ex: busca num banco de dados) e devolve o resultado ao modelo para continuar o raciocínio. Aqui, a tool é usada apenas para garantir formato de saída — não há loop, não há execução real, não há turno de resposta ao modelo.
+</div>
+
+<!-- ════════════════════════════════════════ 6. MODO BOTH ════════════════════════════════════════ -->
+
+<h2 class="page-break">6. Modo Comparação (<code>--mode both</code>)</h2>
+
+<div class="mode-card compare">
+  <h3>🟡 both — executa os dois modos e compara os resultados</h3>
+  <p>Roda sequencialmente <code>runOrbitNoTools</code> e depois <code>runOrbitWithTools</code>, então chama <code>compareResults</code> para identificar divergências.</p>
+</div>
+
+<h3>6.1 Campos da comparação</h3>
+
+<table>
+  <tr><th>Campo</th><th>Descrição</th><th>Ideal</th></tr>
+  <tr><td><code>total_no_tools</code></td><td>Total de unidades retornadas pelo modo sem tools</td><td>~289</td></tr>
+  <tr><td><code>total_tools</code></td><td>Total de unidades retornadas pelo modo com tools</td><td>~289</td></tr>
+  <tr><td><code>descricoes_apenas_no_tools_count</code></td><td>Unidades presentes só no modo sem tools</td><td>0</td></tr>
+  <tr><td><code>descricoes_apenas_tools_count</code></td><td>Unidades presentes só no modo com tools</td><td>0</td></tr>
+  <tr><td><code>status_diferentes_count</code></td><td>Unidades onde os dois modos discordam no status</td><td>0</td></tr>
+  <tr><td><code>valor_diferente_count</code></td><td>Unidades onde a diferença de valor é maior que R$&nbsp;0,01</td><td>0</td></tr>
+</table>
+
+<h3>6.2 O que as divergências indicam</h3>
+
+<table>
+  <tr><th>Divergência</th><th>Causa provável</th></tr>
+  <tr>
+    <td>Unidades só em um modo</td>
+    <td>O modo sem tools inventou unidades que não existem, ou perdeu unidades do espelho</td>
+  </tr>
+  <tr>
+    <td><code>status_diferentes_count &gt; 0</code></td>
+    <td>O modelo interpretou a cor do mesmo quadrado de formas diferentes entre as execuções</td>
+  </tr>
+  <tr>
+    <td><code>valor_diferente_count &gt; 0</code></td>
+    <td>O modelo associou valores diferentes ao mesmo apartamento — indica inconsistência no lookup (PAV, m²)</td>
+  </tr>
+</table>
+
+<!-- ════════════════════════════════════════ 7. SAÍDA E CUSTO ════════════════════════════════════════ -->
+
+<h2>7. Saída no Terminal e Custo</h2>
+
+<h3>7.1 Print de uso da API</h3>
+
+<p>Após cada execução, o código imprime automaticamente:</p>
+
+<pre><code>--- Uso da API ---
+  tools usadas:  emit_orbit_unidades       ← "nenhuma" no modo sem tools
+  modelo:        claude-sonnet-4-6
+  input tokens:  45.230
+  output tokens: 8.912
+  custo input:   $0.135690
+  custo output:  $0.133680
+  custo total:   $0.269370</code></pre>
+
+<h3>7.2 Tabela de preços por modelo</h3>
+
+<table>
+  <tr><th>Modelo</th><th>Input (por 1M tokens)</th><th>Output (por 1M tokens)</th><th>Indicação</th></tr>
+  <tr><td><code>claude-opus-4-7</code></td><td>$5,00</td><td>$25,00</td><td>Maior qualidade — recomendado</td></tr>
+  <tr><td><code>claude-opus-4-6</code></td><td>$5,00</td><td>$25,00</td><td>Alternativa Opus anterior</td></tr>
+  <tr><td><code>claude-sonnet-4-6</code></td><td>$3,00</td><td>$15,00</td><td>Boa relação custo-benefício</td></tr>
+  <tr><td><code>claude-haiku-4-5</code></td><td>$1,00</td><td>$5,00</td><td>Teste rápido de conectividade</td></tr>
+</table>
+
+<div class="callout callout-warn">
+  <strong>⚠️ PDFs grandes aumentam muito os input tokens.</strong> Cada página do PDF enviada como base64 consome uma quantidade significativa de tokens de entrada. Para a ORBIT (tabela + espelho de ~10–15 páginas combinadas), espere entre 30.000 e 60.000 input tokens por execução.
+</div>
+
+<h3>7.3 Arquivos gerados</h3>
+
+<table>
+  <tr><th>Arquivo</th><th>Conteúdo</th></tr>
+  <tr><td><code>outputs/no-tools.json</code></td><td>Array de unidades — modo sem tools</td></tr>
+  <tr><td><code>outputs/tools.json</code></td><td>Array de unidades — modo com tools</td></tr>
+  <tr><td><code>outputs/comparison.json</code></td><td>Objeto de comparação entre os dois modos</td></tr>
+</table>
+
+<!-- ════════════════════════════════════════ 8. DIAGRAMA ════════════════════════════════════════ -->
+
+<h2 class="page-break">8. Diagrama Resumido dos Dois Fluxos</h2>
+
+<pre style="font-size: 11px; line-height: 1.7;">
+┌─────────────────────────────────────────────────────────────────────────┐
+│                         CLI  (index.ts)                                 │
+│  --mode no-tools | tools | both                                         │
+└───────────────┬─────────────────────────────┬───────────────────────────┘
+                │                             │
+                ▼                             ▼
+   ┌────────────────────┐          ┌────────────────────────┐
+   │   noTools.ts       │          │   withTools.ts         │
+   │                    │          │                        │
+   │ system: skill.md   │          │ system: skill.md       │
+   │ content:           │          │ content:               │
+   │  • tabela.pdf(b64) │          │  • tabela.pdf(b64)     │
+   │  • espelho.pdf(b64)│          │  • espelho.pdf(b64)    │
+   │  • prompt texto    │          │  • prompt texto        │
+   │                    │          │ tools: [emit_orbit...] │
+   │ ✗ sem tools        │          │ tool_choice: forced    │
+   │ ✗ sem tool_choice  │          │                        │
+   └────────┬───────────┘          └───────────┬────────────┘
+            │                                  │
+            │ POST /v1/messages                │ POST /v1/messages
+            ▼                                  ▼
+   ┌────────────────────┐          ┌────────────────────────┐
+   │  Anthropic API     │          │  Anthropic API         │
+   │                    │          │                        │
+   │  Resposta:         │          │  Resposta:             │
+   │  content[0].type   │          │  content[0].type       │
+   │  = "text"          │          │  = "tool_use"          │
+   │  .text = "[{...}]" │          │  .name = "emit_orbit..." │
+   └────────┬───────────┘          └───────────┬────────────┘
+            │                                  │
+            ▼                                  ▼
+   ┌────────────────────┐          ┌────────────────────────┐
+   │  JSON.parse(text)  │          │  toolUseBlock.input    │
+   │  stripMarkdown()   │          │  (já é objeto JS)      │
+   └────────┬───────────┘          └───────────┬────────────┘
+            │                                  │
+            └──────────────┬───────────────────┘
+                           ▼
+                  ┌─────────────────┐
+                  │  validateUnidades│  ← Zod schema
+                  │  sortUnidades    │  ← ordem numérica
+                  │  printSummary    │  ← contagens
+                  │  printUsage      │  ← tokens + custo $
+                  └────────┬────────┘
+                           │
+                           ▼
+                  outputs/*.json
+</pre>
+
+<!-- ════════════════════════════════════════ RODAPÉ ════════════════════════════════════════ -->
+
+<footer>
+  <p>orbit-anthropic-test · @anthropic-ai/sdk · ORBIT / BILD Uberlândia · Maio 2026</p>
+  <p style="margin-top:4px">Para salvar como PDF: abra este arquivo no navegador → Ctrl+P → Salvar como PDF → Margens: Mínimas</p>
+</footer>
+
+</body>
+</html>

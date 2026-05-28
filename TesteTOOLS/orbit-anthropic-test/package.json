@@ -1,0 +1,20 @@
+{
+  "name": "orbit-anthropic-test",
+  "version": "1.0.0",
+  "description": "Teste de extração da tabela ORBIT via Anthropic API — sem tools vs com tools",
+  "type": "module",
+  "scripts": {
+    "orbit": "tsx src/index.ts"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.54.0",
+    "commander": "^12.0.0",
+    "dotenv": "^16.4.0",
+    "zod": "^3.22.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "tsx": "^4.7.0",
+    "typescript": "^5.3.0"
+  }
+}
